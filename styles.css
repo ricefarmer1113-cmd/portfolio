@@ -1,0 +1,1116 @@
+/* =====================================================================
+   Kartik Thotakura · personal site
+   One stylesheet, no build step. In order:
+     1. Fonts              7. Section headings
+     2. Theme colours      8. Work entries
+     3. Layout values      9. Credentials (ledger)
+     4. Base              10. About and contact
+     5. Buttons, chips    11. Footer, TODO markers
+     6. Header, hero      12. Motion, print, Windows contrast themes
+   Change colours only in section 2. Every text/background pair there
+   meets WCAG AA in both themes: 4.5:1 for text, 3:1 for borders and the
+   focus ring.
+   ===================================================================== */
+
+
+/* 1. Fonts ------------------------------------------------------------- */
+/* IBM Plex Sans (variable, weights 100–700) and Plex Mono, served from this
+   site: no requests to Google, nothing for a blocker to break.
+   License: assets/fonts/OFL.txt. */
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("assets/fonts/plex-sans-var-latin.woff2") format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/plex-mono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("assets/fonts/plex-mono-500-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Arial, resized to fill exactly the space Plex Sans will, so the text
+   doesn't reflow when the web font arrives. The numbers come from the two
+   fonts' metrics: average English letter width, and Plex's ascent and descent. */
+@font-face {
+  font-family: "Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 101.18%;
+  ascent-override: 101.3%;
+  descent-override: 27.18%;
+  line-gap-override: 0%;
+}
+
+
+/* 2. Theme colours ------------------------------------------------------ */
+/* Dark is the default. The inline script in <head> sets data-theme before the
+   first paint; site.js changes it when the switch is used. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;           /* page */
+  --surface: #121214;      /* panels: work index, screenshot frame */
+  --raised: #18181b;       /* hover fill */
+  --ink: #ededea;          /* main text, 16.8:1 on --bg */
+  --muted: #a3a29c;        /* secondary text, 7.7:1 */
+  --faint: #878680;        /* small labels, 5.4:1 */
+  --line: #26262a;         /* dividers (decorative) */
+  --line-strong: #6b6b73;  /* control borders, 3.7:1 */
+  --amber: #f2a33a;        /* primary accent: buttons, markers */
+  --amber-hover: #f6b65c;
+  --amber-edge: #f2a33a;   /* primary button border */
+  --amber-ink: #f2a33a;    /* amber text, 9.4:1 */
+  --on-amber: #141008;     /* text on amber, 9.1:1 */
+  --blue: #5b9dff;         /* secondary accent: links, active nav, 7.2:1 */
+  --focus: #f2a33a;        /* keyboard focus ring, 9.4:1 */
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #fbfaf7;
+  --raised: #ffffff;
+  --ink: #151514;          /* 16.5:1 on --bg */
+  --muted: #55534d;        /* 6.9:1 */
+  --faint: #6f6c64;        /* 4.7:1 */
+  --line: #dedad0;
+  --line-strong: #8b8679;  /* 3.3:1 */
+  --amber: #f2a33a;
+  --amber-hover: #e8952a;
+  --amber-edge: #8f4f00;   /* amber fill alone is too light to outline a button here */
+  --amber-ink: #8f4f00;    /* 5.8:1 */
+  --on-amber: #141008;
+  --blue: #0a56d6;         /* 5.7:1 */
+  --focus: #8f4f00;        /* 5.8:1 */
+}
+
+
+/* 3. Layout values ------------------------------------------------------ */
+:root {
+  --font-sans: "IBM Plex Sans", "Plex Sans Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --wrap: 1100px;                     /* widest the content gets */
+  --gutter: clamp(20px, 4vw, 40px);   /* space at the screen edges */
+  --meta-col: 200px;                  /* left column: numbers and labels (wide screens) */
+  --col-gap: 48px;
+  --header-h: 64px;                   /* sticky header height (760px and wider) */
+  --radius: 2px;                      /* corners stay sharp */
+}
+
+
+/* 4. Base --------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;           /* anchor jumps stop a little below the edge */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+/* One focus style for everything, shown for keyboard use only. */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+/* <main> takes focus from the skip link; it isn't a control, so no ring. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Small uppercase labels: the same voice everywhere metadata appears. */
+.meta-list dt,
+.work-index-head,
+.stack-label,
+.ledger-key,
+.contact-key {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+
+/* 5. Buttons and status chips -------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;                   /* comfortable touch target */
+  padding: 10px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: 500 0.9375rem/1.2 var(--font-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button--primary {
+  border-color: var(--amber-edge);
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+@media (hover: hover) {
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .button:hover {
+    border-color: var(--ink);
+    background: var(--raised);
+  }
+
+  .button--primary:hover {
+    border-color: var(--amber-edge);
+    background: var(--amber-hover);
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: 500 0.75rem/1.5 var(--font-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.status--live {
+  border-color: currentColor;
+  color: var(--blue);
+}
+
+.status--live::before {             /* a still dot: no pulsing */
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status--done {
+  border-color: currentColor;
+  color: var(--amber-ink);
+}
+
+.status--done::before {             /* small tick drawn with two borders */
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-bottom: 1.5px solid currentColor;
+  border-left: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(-45deg);
+}
+
+
+/* 6. Header ------------------------------------------------------------- */
+/* Phones: name and theme switch on the first row, the four links below.
+   760px and wider: one sticky row. */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
+  padding-block: 10px 4px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The handle, as a quiet mark beside the name. */
+.brand-tag {
+  padding: 3px 6px 4px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--amber-ink);
+  font: 500 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.site-nav {
+  order: 2;
+  flex-basis: 100%;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: 2px;
+  margin: 0 -8px;                     /* first link's text lines up with the name */
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding: 8px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+
+/* The section on screen. site.js sets .is-active while scrolling. */
+.site-nav a.is-active {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--blue);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover,
+  .brand:hover {
+    color: var(--ink);
+  }
+
+  .brand:hover .brand-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Theme switch. Hidden until JavaScript is known to run, because it needs it. */
+.theme-switch {
+  display: none;
+  order: 1;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  margin-right: -8px;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font: 500 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.js .theme-switch {
+  display: inline-flex;
+}
+
+.theme-switch-track {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.theme-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.18s ease;
+}
+
+/* The thumb's position follows the theme itself (not aria-checked), so it is
+   right on the very first paint, before site.js runs. */
+:root[data-theme="dark"] .theme-switch-thumb {
+  transform: translateX(16px);
+  background: var(--amber);
+}
+
+@media (hover: hover) {
+  .theme-switch:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 559px) {
+  .theme-switch-label {               /* still read out; just not shown */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 760px) {
+  html {
+    scroll-padding-top: calc(var(--header-h) + 24px);
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+    height: var(--header-h);
+    padding-block: 0;
+    column-gap: 24px;
+  }
+
+  .site-nav {
+    order: 0;
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .site-nav ul {
+    gap: 4px;
+    margin: 0;
+  }
+
+  .site-nav a {
+    padding: 0 10px;
+    line-height: calc(var(--header-h) - 1px);  /* active line sits on the header's edge */
+  }
+
+  .theme-switch {
+    margin-left: 0;
+  }
+}
+
+
+/* Hero ------------------------------------------------------------------ */
+/* The claim on the left, the three projects on the right, both above the fold. */
+.hero {
+  display: grid;
+  gap: 48px;
+  padding-block: clamp(40px, 7vw, 96px) clamp(0px, 3vw, 40px);  /* the next section adds its own space */
+}
+
+@media (min-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+    column-gap: clamp(48px, 6vw, 88px);
+    align-items: end;
+  }
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 20px;
+  color: var(--muted);
+  font: 500 0.8125rem/1.4 var(--font-mono);
+}
+
+.kicker::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--amber);
+}
+
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.lede {
+  max-width: 52ch;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* The work index: a compact table of contents, not cards. */
+.work-index {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.work-index-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-index ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-index li + li {
+  border-top: 1px solid var(--line);
+}
+
+.work-index a {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "num title type"
+    "num desc  desc";
+  gap: 2px 12px;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.work-index a:focus-visible {
+  outline-offset: -2px;               /* keep the ring inside the panel */
+}
+
+.idx-num {
+  grid-area: num;
+  padding-top: 0.15em;
+  color: var(--amber-ink);
+  font: 500 0.8125rem/1.6 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.idx-title {
+  grid-area: title;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.idx-type {
+  grid-area: type;
+  align-self: center;
+  color: var(--faint);
+  font: 500 0.75rem/1.4 var(--font-mono);
+  white-space: nowrap;
+}
+
+.idx-desc {
+  grid-area: desc;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) {
+  .work-index a:hover {
+    background: var(--raised);
+  }
+
+  .work-index a:hover .idx-title {
+    color: var(--blue);
+  }
+}
+
+
+/* 7. Section headings ----------------------------------------------------- */
+/* A rule, a small label in the left column, a one-line note beside it. */
+.section {
+  padding-top: clamp(56px, 8vw, 104px);
+}
+
+.section-head {
+  display: grid;
+  gap: 6px var(--col-gap);
+  margin-bottom: clamp(28px, 4vw, 48px);
+  padding-top: 16px;
+  border-top: 1px solid var(--line-strong);
+}
+
+@media (min-width: 860px) {
+  .section-head {
+    grid-template-columns: var(--meta-col) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.section-head h2 {
+  color: var(--ink);
+  font: 500 0.8125rem/1.3 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-note {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* A heading with no note beside it (About): less space before the text. */
+.section-head:not(:has(.section-note)) {
+  margin-bottom: 20px;
+}
+
+/* Wide screens: About and Contact line up with the work descriptions. */
+@media (min-width: 860px) {
+  .about-body,
+  .contact-email-row,
+  .contact-links {
+    margin-left: calc(var(--meta-col) + var(--col-gap));
+  }
+}
+
+
+/* 8. Work entries ---------------------------------------------------------- */
+/* Each project: number and facts on the left (they stay in view while you
+   read on wide screens), description, stack and links on the right. */
+.work {
+  display: grid;
+  gap: 20px;
+  padding-block: clamp(36px, 5vw, 64px);
+  border-top: 1px solid var(--line);
+}
+
+.section-head + .work {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.work-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px 24px;
+}
+
+.work-num {
+  margin: 0;
+  color: var(--amber-ink);
+  font: 500 1.5rem/1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0;
+}
+
+.meta-list div {
+  display: grid;
+  gap: 2px;
+}
+
+.meta-list dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 860px) {
+  .work {
+    grid-template-columns: var(--meta-col) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+  }
+
+  .work-meta {
+    position: sticky;
+    top: calc(var(--header-h) + 32px);
+    display: block;
+    align-self: start;
+  }
+
+  .work-num {
+    margin-bottom: 24px;
+    font-size: 2.75rem;
+  }
+
+  .meta-list {
+    display: grid;
+    gap: 0;
+  }
+
+  .meta-list div {
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.work-main h3 {
+  margin-bottom: 16px;
+  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.work-main p {
+  max-width: 66ch;
+  color: var(--muted);
+}
+
+/* The one-line thesis: the first thing to read in each entry. */
+.work-main .work-thesis {
+  max-width: 58ch;
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.facts {
+  max-width: 66ch;
+  margin: 24px 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.facts li {
+  position: relative;
+  padding: 10px 0 10px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+.facts li::before {                   /* short amber dash as the marker */
+  content: "";
+  position: absolute;
+  top: calc(10px + 0.8em);
+  left: 0;
+  width: 10px;
+  height: 1px;
+  background: var(--amber);
+}
+
+/* Label in a fixed column, the list wrapping beside it. */
+.work-main .stack {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  max-width: none;
+  margin: 20px 0 0;
+  font: 400 0.875rem/1.6 var(--font-mono);
+}
+
+.work-main .stack + .stack {         /* Stack, then Workflow: one block */
+  margin-top: 6px;
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-shot {
+  margin: 40px 0 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.work-shot img {
+  width: 100%;
+}
+
+.work-shot figcaption {
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+
+/* 9. Credentials (ledger) -------------------------------------------------- */
+.ledger-row {
+  display: grid;
+  gap: 8px;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger-row:first-child {
+  padding-top: 0;
+}
+
+@media (min-width: 860px) {
+  .ledger-row {
+    grid-template-columns: var(--meta-col) minmax(0, 1fr) auto;
+    column-gap: var(--col-gap);
+    align-items: baseline;
+  }
+}
+
+.ledger-key,
+.ledger-status {
+  margin: 0;
+}
+
+.ledger-value h3 {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.ledger-value p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.focus-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-list li {
+  display: grid;
+  gap: 2px 24px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.focus-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.focus-list li:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .focus-list li {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.focus-list h3 {
+  font-size: 1.0625rem;
+}
+
+
+/* 10. About and contact ----------------------------------------------------- */
+.about-body {
+  max-width: 62ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+}
+
+.about-body .about-aside {
+  margin-bottom: 0;
+  color: var(--muted);
+}
+
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.contact-email {
+  color: var(--ink);
+  font-size: clamp(1.375rem, 1rem + 2vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration-color: var(--line-strong);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .contact-email:hover {
+    color: var(--blue);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Copy needs JavaScript; without it, the mailto link still works. */
+.copy-email {
+  display: none;
+}
+
+.js .copy-email {
+  display: inline-flex;
+}
+
+.copy-status {
+  color: var(--muted);
+  font: 500 0.8125rem/1.4 var(--font-mono);
+}
+
+.contact-links {
+  max-width: 560px;
+  margin-block: 32px 0;               /* not the shorthand: it would undo the wide-screen indent */
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.contact-links li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+
+/* 11. Footer and TODO markers -------------------------------------------------- */
+.site-footer {
+  margin-top: clamp(64px, 9vw, 120px);
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-block: 24px 32px;
+  color: var(--faint);
+  font: 400 0.8125rem/1.5 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-inner a {
+  color: var(--muted);
+}
+
+.footer-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 5px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  color: var(--amber-ink);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  vertical-align: 1px;
+}
+
+/* Unfinished slots carry data-todo. They show (dashed, amber) only in a local
+   preview (file:// or localhost) and are hidden on the live site, so nothing
+   half-done is ever public. Remove data-todo once a slot is filled in. */
+:root:not(.is-local) [data-todo] {
+  display: none !important;
+}
+
+p.todo-note {
+  width: fit-content;
+  max-width: 100%;
+  margin: 16px 0 0;
+  padding: 6px 10px;
+  border: 1px dashed var(--amber-ink);
+  color: var(--amber-ink);
+  font: 500 0.75rem/1.5 var(--font-mono);
+}
+
+[data-todo] dd {
+  color: var(--amber-ink);
+}
+
+[data-todo] .button {
+  border-style: dashed;
+}
+
+
+/* 12. Motion, print, Windows contrast themes ------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}
+
+/* site.js sets this for a moment while the theme changes, so every colour
+   swaps at once instead of fading at different speeds. The thumb still slides. */
+.theme-changing *:not(.theme-switch-thumb),
+.theme-changing *::before,
+.theme-changing *::after {
+  transition: none !important;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+    --bg: #fff;
+    --surface: #fff;
+    --raised: #fff;
+    --ink: #000;
+    --muted: #333;
+    --faint: #555;
+    --line: #ccc;
+    --line-strong: #999;
+    --amber-ink: #000;
+    --blue: #000;
+  }
+
+  .skip-link,
+  .site-nav,
+  .theme-switch,
+  .cta-row,
+  .copy-email,
+  .copy-status {
+    display: none !important;
+  }
+
+  .work-meta {
+    position: static;
+  }
+
+  .work-links a[href^="http"]::after,
+  .contact-links a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+}
+
+/* Windows contrast themes replace colours and drop box-shadows: keep the
+   switch thumb, the markers and the active link visible. */
+@media (forced-colors: active) {
+  .theme-switch-thumb,
+  :root[data-theme="dark"] .theme-switch-thumb,
+  .kicker::before,
+  .facts li::before {
+    background: CanvasText;
+  }
+
+  .site-nav a.is-active {
+    text-decoration: underline;
+  }
+}

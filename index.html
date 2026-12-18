@@ -1,1133 +1,338 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='22' rx='25' ry='6' fill='none' stroke='%235d74f7' stroke-width='3'/%3E%3Cpath d='M5 22c0 18 11 33 27 33s27-15 27-33' fill='none' stroke='%235d74f7' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='19' cy='19.5' rx='4.2' ry='2.4' fill='%23ffffff' transform='rotate(-18 19 19.5)'/%3E%3Cellipse cx='32' cy='17.5' rx='4.2' ry='2.4' fill='%23ffffff' transform='rotate(8 32 17.5)'/%3E%3Cellipse cx='45' cy='19.5' rx='4.2' ry='2.4' fill='%23ffffff' transform='rotate(-10 45 19.5)'/%3E%3Cellipse cx='25' cy='24' rx='4.2' ry='2.4' fill='%23ffffff' transform='rotate(15 25 24)'/%3E%3Cellipse cx='39' cy='24' rx='4.2' ry='2.4' fill='%23ffffff' transform='rotate(-15 39 24)'/%3E%3Cellipse cx='32' cy='27' rx='4.2' ry='2.4' fill='%23ffffff'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartik Thotakura · rice</title>
+  <meta name="description" content="Kartik Thotakura learns by building things that have to work: FiscalLens AR, a plain-English guide to Arkansas bills; an economics paper on the EU's carbon border tax; and Gazetteer, a browser game.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0b0c">
 
-  <title>Kartik Thotakura | Portfolio</title>
+  <!-- Link previews (iMessage, Discord, LinkedIn...). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kartik Thotakura · rice">
+  <meta property="og:description" content="I learn by building things that have to work. FiscalLens AR, an EU CBAM economics paper, and Gazetteer, a browser game.">
+  <!-- The live address (GitHub Pages, repository ricefarmer1113-cmd/portfolio).
+       Change both lines if the site ever moves. -->
+  <link rel="canonical" href="https://ricefarmer1113-cmd.github.io/portfolio/">
+  <meta property="og:url" content="https://ricefarmer1113-cmd.github.io/portfolio/">
+  <!-- Optional: a preview image (1200x630 PNG or JPG, absolute URL), e.g.
+       <meta property="og:image" content="https://ricefarmer1113-cmd.github.io/portfolio/assets/og.png"> -->
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
 
   <script>
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
-    window.scrollTo(0, 0);
-
-    document.documentElement.classList.add("js");
-
-    try {
-      const savedTheme = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-      if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
-        document.documentElement.setAttribute("data-theme", "dark");
+    /* Runs before the first paint, so the page never flashes the wrong theme.
+       Order: the visitor's saved choice, else their system setting, else dark.
+       It also marks a local preview (file:// or localhost): TODO placeholders are
+       shown there and hidden on the live site. See README.md. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js"); /* shows the theme switch and Copy button, which need JavaScript */
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (error) { /* storage blocked */ }
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
       }
-    } catch {
-      // Theme storage can be blocked in some browser settings.
-    }
+      root.setAttribute("data-theme", theme);
+      var host = location.hostname;
+      if (location.protocol === "file:" || host === "localhost" || host === "127.0.0.1" || host === "[::1]") {
+        root.classList.add("is-local");
+      }
+    })();
   </script>
-
-  <style>
-    :root {
-      --bg1: #aebdfb;
-      --bg2: #dde4ff;
-      --text: #20304f;
-      --muted: #53607f;
-      --border: rgba(32, 48, 79, 0.15);
-      --accent: #5d74f7;
-      --accent-soft: rgba(95, 115, 255, 0.14);
-      --glow1: rgba(138, 162, 255, 0.55);
-      --glow2: rgba(199, 182, 255, 0.45);
-    }
-
-    :root[data-theme="dark"] {
-      --bg1: #070c16;
-      --bg2: #101a30;
-      --text: #e7ecff;
-      --muted: #aeb7c9;
-      --border: rgba(255, 255, 255, 0.12);
-      --accent: #90a4ff;
-      --accent-soft: rgba(144, 164, 255, 0.16);
-      --glow1: rgba(90, 115, 230, 0.34);
-      --glow2: rgba(130, 100, 220, 0.28);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      font-family: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-      background:
-        radial-gradient(circle at 20% 50%, var(--glow1), transparent 42%),
-        radial-gradient(circle at 80% 50%, var(--glow2), transparent 42%),
-        linear-gradient(180deg, var(--bg1), var(--bg2));
-      background-attachment: scroll, scroll, scroll;
-      background-size: 100% 100vh, 100% 100vh, 100% 100%;
-      background-repeat: repeat-y, repeat-y, no-repeat;
-      background-position: 0 0, 0 50vh, 0 0;
-      transition: background 250ms ease, color 250ms ease;
-    }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding: 0;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg2);
-    }
-
-    .navbar {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 18px 22px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .brand {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 800;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-logo {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-
-    .nav-bridge-line {
-      flex: 1;
-      height: 2px;
-      position: relative;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: visible;
-    }
-
-    .nav-bridge-fill {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--accent);
-      transition: width 120ms linear;
-    }
-
-    .nav-bridge-fill::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: 0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      transform: translate(50%, -50%);
-      box-shadow: 0 0 0 0 var(--accent-soft);
-      animation: bridgePulse 1.8s ease-out infinite;
-    }
-
-    @keyframes bridgePulse {
-      0% {
-        box-shadow: 0 0 0 0 var(--accent-soft);
-      }
-
-      70% {
-        box-shadow: 0 0 0 9px transparent;
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 transparent;
-      }
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 650;
-      padding-bottom: 2px;
-      border-bottom: 2px solid transparent;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-
-    .nav-mobile-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .theme-toggle,
-    .menu-toggle,
-    .music-toggle {
-      border: 0;
-      background: transparent;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .music-toggle {
-      width: 36px;
-      height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--border);
-      border-radius: 50%;
-      color: var(--muted);
-      transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
-    }
-
-    .music-toggle:hover {
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .music-icon {
-      width: 17px;
-      height: 17px;
-    }
-
-    .music-icon-off {
-      display: block;
-    }
-
-    .music-icon-on {
-      display: none;
-    }
-
-    .music-toggle.is-playing {
-      color: var(--accent);
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .music-toggle.is-playing .music-icon-on {
-      display: block;
-    }
-
-    .music-toggle.is-playing .music-icon-off {
-      display: none;
-    }
-
-    .music-control {
-      position: relative;
-    }
-
-    .volume-popover {
-      position: absolute;
-      top: calc(100% + 10px);
-      left: 50%;
-      transform: translateX(-50%) translateY(-6px);
-      width: 36px;
-      height: 110px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 0;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-    }
-
-    .music-control:hover .volume-popover,
-    .music-control:focus-within .volume-popover {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    .volume-slider {
-      writing-mode: vertical-lr;
-      direction: rtl;
-      width: 4px;
-      height: 90px;
-      appearance: none;
-      -webkit-appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .volume-slider::-webkit-slider-runnable-track {
-      width: 4px;
-      background: var(--border);
-      border-radius: 999px;
-    }
-
-    .volume-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 14px;
-      height: 14px;
-      margin-left: -5px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg2);
-      box-shadow: 0 0 0 1px var(--accent);
-      cursor: pointer;
-    }
-
-    .volume-slider::-moz-range-track {
-      width: 4px;
-      background: var(--border);
-      border-radius: 999px;
-    }
-
-    .volume-slider::-moz-range-thumb {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg2);
-      box-shadow: 0 0 0 1px var(--accent);
-      cursor: pointer;
-      border: none;
-    }
-
-    .theme-toggle-track {
-      width: 54px;
-      height: 30px;
-      display: block;
-      position: relative;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid var(--border);
-    }
-
-    .theme-toggle-thumb {
-      width: 22px;
-      height: 22px;
-      position: absolute;
-      top: 3px;
-      left: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-      transition: transform 220ms ease;
-    }
-
-    :root[data-theme="dark"] .theme-toggle-thumb {
-      transform: translateX(24px);
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 1px solid var(--border);
-      background: transparent;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 18px;
-      height: 2px;
-      margin: 4px auto;
-      background: var(--text);
-      transition: transform 200ms ease, opacity 200ms ease;
-    }
-
-    .menu-toggle.is-open span:nth-child(1) {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .menu-toggle.is-open span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .menu-toggle.is-open span:nth-child(3) {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    .page-shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px 90px;
-    }
-
-    .section-card {
-      margin-top: 0;
-      padding: 48px 0;
-      position: relative;
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 90px;
-      transition:
-        opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
-        filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .section-card:last-of-type {
-      border-bottom: none;
-    }
-
-    .js .section-card {
-      opacity: 0;
-      transform: translateY(36px) scale(0.98);
-      filter: blur(6px);
-    }
-
-    .js .section-card.in-view {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
-
-    .hero h1 {
-      margin: 10px 0;
-      font-size: clamp(2.6rem, 6vw, 4.7rem);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-    }
-
-    .eyebrow {
-      margin: 0;
-      color: var(--accent);
-      font-weight: 800;
-      text-transform: lowercase;
-    }
-
-    .subheading {
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .intro {
-      max-width: 720px;
-      font-size: 1.05rem;
-    }
-
-    .about-grid,
-    .contact-grid {
-      display: grid;
-      gap: 0;
-    }
-
-    .about-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .contact-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .info-card {
-      padding: 22px 0;
-    }
-
-    .contact-card {
-      padding: 22px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .about-grid .info-card:nth-child(1),
-    .contact-grid .contact-card:nth-child(1) {
-      padding-left: 0;
-    }
-
-    .info-card + .info-card,
-    .contact-card + .contact-card {
-      padding-left: 26px;
-      border-left: 1px solid var(--border);
-    }
-
-    .about-reset-target {
-      cursor: pointer;
-    }
-
-    .about-copy {
-      min-height: 88px;
-      transition: opacity 200ms ease, transform 200ms ease;
-    }
-
-    .about-copy.is-fading {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-
-    .hobby-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hobby-pill {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      padding: 8px 12px;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 180ms ease, border-color 180ms ease;
-    }
-
-    .hobby-pill:hover,
-    .hobby-pill.is-active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .contact-link {
-      color: var(--accent);
-      overflow-wrap: anywhere;
-    }
-
-    .contact-heading {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .contact-icon {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-      color: var(--accent);
-    }
-
-    .typewriter-cursor,
-    .type-cursor {
-      animation: blink 0.75s step-end infinite;
-    }
-
-    .type-cursor {
-      display: inline-block;
-      width: 1px;
-      height: 1em;
-      margin-left: 2px;
-      background: var(--muted);
-      vertical-align: -2px;
-    }
-
-    @keyframes blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
-    .empty-section {
-      min-height: 80px;
-      border: 1px dashed var(--border);
-    }
-
-    .site-footer {
-      padding: 24px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .site-footer-quote-author {
-      display: block;
-      font-size: 0.75rem;
-      opacity: 0.8;
-    }
-
-    @media (max-width: 760px) {
-      .navbar {
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-        padding: 14px 16px;
-      }
-
-      .brand {
-        grid-column: 1;
-      }
-
-      .nav-mobile-actions {
-        grid-column: 2;
-      }
-
-      .nav-bridge-line {
-        display: none;
-      }
-
-      .menu-toggle {
-        display: inline-block;
-      }
-
-      .nav-links {
-        grid-column: 1 / -1;
-        width: 100%;
-        display: grid;
-        gap: 8px;
-        max-height: 0;
-        overflow: hidden;
-        opacity: 0;
-        transform: translateY(-8px);
-        transition:
-          max-height 260ms ease,
-          opacity 220ms ease,
-          transform 220ms ease;
-      }
-
-      .nav-links.is-open {
-        max-height: 280px;
-        opacity: 1;
-        transform: translateY(0);
-        margin-top: 10px;
-      }
-
-      .nav-links a {
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .page-shell {
-        padding: 0 16px 70px;
-      }
-
-      .section-card {
-        padding: 32px 0;
-      }
-
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .info-card + .info-card,
-      .contact-card + .contact-card {
-        padding-left: 0;
-        border-left: none;
-      }
-
-      .hero h1 {
-        font-size: clamp(2.1rem, 11vw, 3rem);
-      }
-    }
-  </style>
+  <script src="site.js" defer></script>
 </head>
 
 <body>
-  <header class="site-header">
-    <nav class="navbar" aria-label="Primary">
-      <a class="brand" href="#home">
-        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
-          <ellipse cx="32" cy="22" rx="25" ry="6" fill="none" stroke="currentColor" stroke-width="3.5"></ellipse>
-          <path d="M5 22c0 18 11 33 27 33s27-15 27-33" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></path>
-          <ellipse cx="19" cy="19.5" rx="4.2" ry="2.4" fill="#ffffff" transform="rotate(-18 19 19.5)"></ellipse>
-          <ellipse cx="32" cy="17.5" rx="4.2" ry="2.4" fill="#ffffff" transform="rotate(8 32 17.5)"></ellipse>
-          <ellipse cx="45" cy="19.5" rx="4.2" ry="2.4" fill="#ffffff" transform="rotate(-10 45 19.5)"></ellipse>
-          <ellipse cx="25" cy="24" rx="4.2" ry="2.4" fill="#ffffff" transform="rotate(15 25 24)"></ellipse>
-          <ellipse cx="39" cy="24" rx="4.2" ry="2.4" fill="#ffffff" transform="rotate(-15 39 24)"></ellipse>
-          <ellipse cx="32" cy="27" rx="4.2" ry="2.4" fill="#ffffff"></ellipse>
-        </svg>
-        rice // Kartik Thotakura
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Kartik Thotakura (rice), back to top">
+        <span class="brand-tag">rice</span>
+        <span class="brand-name">Kartik Thotakura</span>
       </a>
 
-      <span class="nav-bridge-line" aria-hidden="true"><span class="nav-bridge-fill" id="scrollFill"></span></span>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#credentials">Credentials</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-      <div class="nav-links" id="primary-nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <div class="nav-mobile-actions">
-        <div class="music-control">
-          <div class="volume-popover">
-            <input
-              class="volume-slider"
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              step="1"
-              orient="vertical"
-              aria-label="Volume"
-            >
-          </div>
-
-          <button class="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
-            <svg class="music-icon music-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4z"></path>
-              <path d="M16 8.5a5 5 0 0 1 0 7"></path>
-              <path d="M18.8 6a9 9 0 0 1 0 12"></path>
-            </svg>
-            <svg class="music-icon music-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 5 6 9H3v6h3l5 4z"></path>
-              <path d="m16 9 6 6"></path>
-              <path d="m22 9-6 6"></path>
-            </svg>
-          </button>
-        </div>
-
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
-          <span class="theme-toggle-track">
-            <span class="theme-toggle-thumb"></span>
-          </span>
-        </button>
-
-        <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </nav>
+      <!-- Theme switch: "on" means dark. site.js keeps aria-checked in step. -->
+      <button class="theme-switch" type="button" role="switch" aria-checked="true">
+        <span class="theme-switch-label">Dark mode</span>
+        <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+      </button>
+    </div>
   </header>
 
-  <audio id="bgm" loop preload="none">
-    <source src="C:\Users\karti\Downloads\portfolio-website\1-18. Sweden.mp3" type="audio/mpeg">
-  </audio>
+  <main id="main" tabindex="-1">
 
-  <main class="page-shell">
-    <section class="hero section-card" id="home">
-      <p class="eyebrow">rice //</p>
-      <h1 class="typewriter" aria-label="ideas don't count until they run.">
-        <span class="typewriter-text" data-text="ideas don't count until they run."></span>
-        <span class="typewriter-cursor" aria-hidden="true">|</span>
-      </h1>
-      <p class="subheading">Soccer &bull; STEM &bull; Code</p>
-      <p class="intro">
-        I&rsquo;m Kartik, a high school student into soccer, STEM, and coding.
-        Most of what I learn comes from building small projects and messing around until things click.
-      </p>
-    </section>
-
-    <section class="section-card" id="about">
-      <div class="section-heading about-reset-target" role="button" tabindex="0" aria-label="Reset About text">
-        <p class="eyebrow">about</p>
-        <h2>always thinking</h2>
+    <!-- ============ Hero: the point, then the work, straight away ============ -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker">Kartik Thotakura — programming, finance &amp; business, law</p>
+        <h1 id="hero-title">I learn by building things that have to work.</h1>
+        <p class="lede">I follow a question—how a bill would change a paycheck, what a carbon border tax actually measures, why a game loop feels right—and keep pushing the tools until the answer runs, reads clearly, and holds up to a second look.</p>
+        <div class="cta-row">
+          <a class="button button--primary" href="#fiscallens">See FiscalLens AR</a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
       </div>
 
-      <div class="about-grid">
-        <article class="info-card">
-          <h3 class="about-title">Kartik</h3>
-          <p class="about-copy">
-            I&rsquo;m a high school student interested in understanding how things work beneath the surface.
-            I enjoy exploring math and physics, especially how abstract ideas connect to real-world systems.
-            In coding, I use Python to test ideas and turn theory into something I can actually observe and experiment with.
-          </p>
-        </article>
+      <nav class="work-index" aria-label="Selected work">
+        <p class="work-index-head"><span>Selected work</span><span>03</span></p>
+        <ol>
+          <li>
+            <a href="#fiscallens">
+              <span class="idx-num">01</span>
+              <span class="idx-title">FiscalLens AR</span>
+              <span class="idx-type">Web app · live</span>
+              <span class="idx-desc">Arkansas bills, explained in plain English</span>
+            </a>
+          </li>
+          <li>
+            <a href="#cbam">
+              <span class="idx-num">02</span>
+              <span class="idx-title">EU CBAM paper</span>
+              <span class="idx-type">Research</span>
+              <span class="idx-desc">Carbon verification and the EU's border tax</span>
+            </a>
+          </li>
+          <li>
+            <a href="#game">
+              <span class="idx-num">03</span>
+              <span class="idx-title">Gazetteer</span>
+              <span class="idx-type">Browser game</span>
+              <span class="idx-desc">A map that only takes shape where you look</span>
+            </a>
+          </li>
+        </ol>
+      </nav>
+    </section>
 
-        <article class="info-card">
-          <h3>Hobbies</h3>
+    <!-- ============ Work (keep this order: FiscalLens, CBAM, game) ============ -->
+    <section class="section wrap" id="work" aria-labelledby="work-title">
+      <header class="section-head">
+        <h2 id="work-title">Work</h2>
+        <p class="section-note">Three projects, in the order I'd show them.</p>
+      </header>
 
-          <p><strong>Core</strong></p>
-          <div class="hobby-pills">
-            <button class="hobby-pill" type="button" data-hobby="soccer">Soccer</button>
-            <button class="hobby-pill" type="button" data-hobby="python">Python / Coding</button>
-            <button class="hobby-pill" type="button" data-hobby="math">Math &amp; Physics</button>
+      <!-- 01 · FiscalLens AR -->
+      <article class="work" id="fiscallens" aria-labelledby="fiscallens-title">
+        <div class="work-meta">
+          <p class="work-num">01</p>
+          <dl class="meta-list">
+            <div><dt>Type</dt><dd>Civic web app</dd></div>
+            <div><dt>Status</dt><dd><span class="status status--live">Live</span></dd></div>
+            <div><dt>Started</dt><dd>2026</dd></div>
+          </dl>
+        </div>
+
+        <div class="work-main">
+          <h3 id="fiscallens-title">FiscalLens AR</h3>
+          <p class="work-thesis">Arkansas bills are written for lawyers. FiscalLens explains each one in plain English and links it to the official record.</p>
+          <p>It tracks bills filed for the 2027 regular session of the Arkansas General Assembly. Every bill gets a short summary (drafted by AI, and labelled that way), its status and sponsors, and a link to its page on arkleg.state.ar.us. The minimum-wage bill, HB&nbsp;1008, adds a paycheck calculator: who gains, who pays, and roughly how much.</p>
+          <!-- Once you've checked the HB 1008 calculator against the bill PDF yourself
+               (FiscalLens roadmap task E01), you can honestly say "checked against the bill text" here. -->
+          <ul class="facts">
+            <li>Bill data refreshes from LegiScan every six hours and is validated before it goes live.</li>
+            <li>Every bill has a shareable link, and the list still opens from a saved copy if the network drops.</li>
+            <li>More than 200 automated browser checks run on every change.</li>
+          </ul>
+          <!-- TODO (optional): one real impact number, if you have it (weekly visitors from
+               Cloudflare Web Analytics, bills covered, feedback received). Delete this line otherwise. -->
+          <p class="todo-note" data-todo>TODO: add one real impact number, or delete this line.</p>
+          <p class="stack"><span class="stack-label">Stack</span>HTML, CSS, JavaScript · Python · GitHub Actions · LegiScan API · Gemini API · GitHub Pages</p>
+          <ul class="work-links">
+            <li><a class="button button--primary" href="https://fiscallens-ar.github.io/fiscal-lens-ar/">Open the live site <span aria-hidden="true">↗</span></a></li>
+            <li><a class="button" href="https://github.com/fiscallens-ar/fiscal-lens-ar">Source on GitHub <span aria-hidden="true">↗</span></a></li>
+          </ul>
+
+          <figure class="work-shot">
+            <img
+              src="assets/work/fiscallens-bill-view-872.webp"
+              srcset="assets/work/fiscallens-bill-view-872.webp 872w, assets/work/fiscallens-bill-view-1744.webp 1744w"
+              sizes="(min-width: 1180px) 852px, (min-width: 860px) calc(100vw - 320px), calc(100vw - 40px)"
+              width="872" height="647" loading="lazy" decoding="async"
+              alt="FiscalLens showing HB 1008, the minimum wage bill: who gains, who pays and how much, with buttons for the official bill page and a shareable link.">
+            <figcaption>HB&nbsp;1008 in FiscalLens: the plain-English answer first, the official bill page one click away.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 02 · EU CBAM economics paper -->
+      <article class="work" id="cbam" aria-labelledby="cbam-title">
+        <div class="work-meta">
+          <p class="work-num">02</p>
+          <dl class="meta-list">
+            <div><dt>Type</dt><dd>Economics paper</dd></div>
+            <div><dt>Topic</dt><dd>EU climate and trade policy</dd></div>
+            <!-- TODO: year written, and status (e.g. "Completed", "Submitted to ..."). -->
+            <div data-todo><dt>Year</dt><dd>TODO</dd></div>
+            <div data-todo><dt>Status</dt><dd>TODO</dd></div>
+          </dl>
+        </div>
+
+        <div class="work-main">
+          <!-- TODO: replace with the paper's real title if you'd rather show it. -->
+          <h3 id="cbam-title">EU CBAM economics paper</h3>
+          <p class="work-thesis">A carbon border tax is only as accurate as the emissions data behind it. This paper looks at how that data gets verified, and what verification does to the costs and incentives of the EU's Carbon Border Adjustment Mechanism.</p>
+          <p>CBAM makes importers of carbon-heavy goods such as steel, aluminium, cement and fertiliser pay for the emissions released in making them. What they pay depends on reported emissions: verified figures, or default values when verified data isn't available. The paper focuses on that verification step and the incentives around it.</p>
+          <!-- TODO: one sentence with the paper's main finding or argument, from your abstract. -->
+          <p class="todo-note" data-todo>TODO: one sentence with the paper's main finding or argument.</p>
+          <p class="stack"><span class="stack-label">Field</span>Economics · EU regulation · Carbon pricing</p>
+          <ul class="work-links">
+            <!-- TODO: link the PDF (e.g. put it at assets/papers/cbam.pdf and use that path) and/or an abstract. -->
+            <li data-todo><a class="button button--primary" href="#cbam">Read the paper (PDF)</a></li>
+            <li data-todo><a class="button" href="#cbam">Abstract</a></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 03 · Indie game -->
+      <article class="work" id="game" aria-labelledby="game-title">
+        <div class="work-meta">
+          <p class="work-num">03</p>
+          <dl class="meta-list">
+            <div><dt>Type</dt><dd>Browser game</dd></div>
+            <div><dt>Status</dt><dd><span class="status">Finishing v1.0</span></dd></div>
+            <div><dt>Built with</dt><dd>VS Code · Claude Code</dd></div>
+            <div><dt>Started</dt><dd>2026</dd></div>
+          </dl>
+        </div>
+
+        <div class="work-main">
+          <h3 id="game-title">Gazetteer</h3>
+          <p class="work-thesis">A turn-based exploring game where the land only takes shape where you look, creatures can only move when you look away, and anything you ink stays.</p>
+          <p>You're a mapmaker from Lastmark, the last town on the map, sent into the fog to find out what happened to the Ninth Expedition. Looking freezes the creatures that live there, but you can only face one way at a time. Ink is how you keep anything: bridges, waystones to rest at, and roads that are still there on your next trip.</p>
+          <ul class="facts">
+            <li>Five regions, four Keepers (boss fights), six lost crew to bring home, and three endings.</li>
+            <li>Plays with a keyboard, a mouse or touch, with rebindable keys, text size, high contrast and reduced motion.</li>
+            <li>The map is drawn and the sound synthesized by code: no image or audio files, and no libraries.</li>
+            <li>In the automated tests, bots play whole games to an ending, so a change that makes it unwinnable gets caught.</li>
+          </ul>
+          <p class="stack"><span class="stack-label">Stack</span>JavaScript · Canvas 2D · Web Audio · Python for the build and tests</p>
+          <p class="stack"><span class="stack-label">Workflow</span>VS Code · Claude Code as the coding assistant</p>
+          <ul class="work-links">
+            <!-- TODO: once Gazetteer is on GitHub Pages, set these two links and delete
+                 data-todo from both <li>s. If the repository is named "gazetteer":
+                 Play it → https://ricefarmer1113-cmd.github.io/gazetteer/
+                 Source  → https://github.com/ricefarmer1113-cmd/gazetteer -->
+            <li data-todo><a class="button button--primary" href="#game">Play it</a></li>
+            <li data-todo><a class="button" href="#game">Source</a></li>
+          </ul>
+
+          <figure class="work-shot">
+            <img
+              src="assets/work/gazetteer-map-872.webp"
+              srcset="assets/work/gazetteer-map-872.webp 872w, assets/work/gazetteer-map-1200.webp 1200w"
+              sizes="(min-width: 1180px) 852px, (min-width: 860px) calc(100vw - 320px), calc(100vw - 40px)"
+              width="872" height="458" loading="lazy" decoding="async"
+              alt="Gazetteer's map, drawn in ink on paper: charted land with trees and the town of Lastmark on the left, blank fog on the right, the mapmaker facing a wisp, and a title card reading: The land only becomes real where you look.">
+            <figcaption>Rendered by the game itself: the land you've charted on the left, the fog still to come on the right.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ Credentials ============ -->
+    <section class="section wrap" id="credentials" aria-labelledby="credentials-title">
+      <header class="section-head">
+        <h2 id="credentials-title">Credentials</h2>
+        <p class="section-note">Finished, planned, and what I keep coming back to.</p>
+      </header>
+
+      <div class="ledger">
+        <div class="ledger-row">
+          <p class="ledger-key">Recognition</p>
+          <div class="ledger-value">
+            <h3>AMUN (Arkansas Model UN)</h3>
+            <p>Honorable Mention.</p>
+            <!-- TODO (optional): committee, country represented, and year. -->
+            <p class="todo-note" data-todo>TODO (optional): committee, country, year.</p>
           </div>
+          <p class="ledger-status"><span class="status status--done">Completed</span></p>
+        </div>
 
-          <p><strong>Beyond</strong></p>
-          <div class="hobby-pills">
-            <button class="hobby-pill" type="button" data-hobby="chess">Chess</button>
-            <button class="hobby-pill" type="button" data-hobby="piano">Piano</button>
-            <button class="hobby-pill" type="button" data-hobby="cooking">Cooking &amp; Baking</button>
-            <button class="hobby-pill" type="button" data-hobby="travel">Travelling</button>
-            <button class="hobby-pill" type="button" data-hobby="reading">Reading</button>
+        <div class="ledger-row">
+          <p class="ledger-key">Language</p>
+          <div class="ledger-value">
+            <h3>Mandarin Chinese</h3>
+            <p>A planned progression over the next two to three years.</p>
           </div>
-        </article>
+          <p class="ledger-status"><span class="status">2–3 year plan</span></p>
+        </div>
+
+        <div class="ledger-row">
+          <p class="ledger-key">Focus areas</p>
+          <div class="ledger-value">
+            <ul class="focus-list">
+              <li>
+                <h3>Programming</h3>
+                <p>How most of my ideas turn into something real. See FiscalLens and Gazetteer.</p>
+              </li>
+              <li>
+                <h3>Finance &amp; Business</h3>
+                <p>Costs, incentives, and who ends up paying. See the HB&nbsp;1008 calculator and the CBAM paper.</p>
+              </li>
+              <li>
+                <h3>Law</h3>
+                <p>What legislation actually says, not what it's said to say. See FiscalLens and Model UN.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section-card" id="projects">
-      <div class="section-heading">
-        <p class="eyebrow">projects</p>
-        <h2>coming soon</h2>
+    <!-- ============ About ============ -->
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <header class="section-head">
+        <h2 id="about-title">About</h2>
+      </header>
+      <div class="about-body">
+        <p>No grand origin story. Something catches my attention—a bill, a tax, a game mechanic—and I keep pulling on it until there's something concrete to show for it: a tool that runs, a paper that holds up, a build someone can play.</p>
+        <p>Programming is usually how I get there; finance, business and law are usually what I'm trying to understand. The quickest way I've found to learn any of them is to make something that only works if I've understood it.</p>
+        <p class="about-aside">When I'm not building something, I'm usually watching soccer and second-guessing the tactics.</p>
       </div>
-      <div class="empty-section" aria-hidden="true"></div>
     </section>
 
-    <section class="section-card" id="achievements">
-      <div class="section-heading">
-        <p class="eyebrow">achievements</p>
-        <h2>coming soon</h2>
+    <!-- ============ Contact ============ -->
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <header class="section-head">
+        <h2 id="contact-title">Contact</h2>
+        <p class="section-note">Email works best.</p>
+      </header>
+
+      <div class="contact-email-row">
+        <a class="contact-email" href="mailto:ricefarmer1113@gmail.com">ricefarmer1113@gmail.com</a>
+        <button class="button copy-email" type="button" data-copy="ricefarmer1113@gmail.com">Copy</button>
+        <span class="copy-status" role="status"></span>
       </div>
-      <div class="empty-section" aria-hidden="true"></div>
-    </section>
 
-    <section class="section-card" id="contact">
-      <div class="section-heading">
-        <p class="eyebrow">contact</p>
-        <h2>let&apos;s connect</h2>
-      </div>
-
-      <div class="contact-grid">
-        <article class="contact-card">
-          <h3 class="contact-heading">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
-              <path d="m3.5 6 8.5 7 8.5-7"></path>
-            </svg>
-            Email
-          </h3>
-          <p>
-            <a class="contact-link" href="mailto:kartikthotakura11@gmail.com">
-              kartikthotakura11@gmail.com
-            </a>
-          </p>
-        </article>
-
-        <article class="contact-card">
-          <h3 class="contact-heading">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.66 3.02 8.62 7.21 10.02.53.1.72-.23.72-.51 0-.25-.01-1.08-.01-1.96-2.93.64-3.55-1.25-3.55-1.25-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.34-.27-4.8-1.17-4.8-5.2 0-1.15.41-2.09 1.08-2.82-.11-.27-.47-1.35.1-2.81 0 0 .88-.28 2.88 1.08a9.98 9.98 0 0 1 5.25 0c2-1.36 2.88-1.08 2.88-1.08.57 1.46.21 2.54.1 2.81.67.73 1.08 1.67 1.08 2.82 0 4.04-2.46 4.92-4.81 5.18.38.33.72.97.72 1.96 0 1.42-.01 2.56-.01 2.91 0 .28.19.62.73.51A10.51 10.51 0 0 0 22.5 12c0-5.8-4.7-10.5-10.5-10.5Z"></path>
-            </svg>
-            GitHub
-          </h3>
-          <p>
-            <a class="contact-link" href="https://github.com/ricefarmer1113" target="_blank" rel="noopener noreferrer">
-              github.com/ricefarmer1113
-            </a>
-          </p>
-        </article>
-
-        <article class="contact-card">
-          <h3 class="contact-heading">
-            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
-              <circle cx="12" cy="12" r="4.4"></circle>
-              <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle>
-            </svg>
-            Instagram
-          </h3>
-          <p>
-            <a class="contact-link" href="https://www.instagram.com/rxcekartik/" target="_blank" rel="noopener noreferrer">
-              instagram.com/rxcekartik
-            </a>
-          </p>
-        </article>
-      </div>
+      <ul class="contact-links">
+        <li><span class="contact-key">Instagram</span><a href="https://www.instagram.com/rxcekartik/">@rxcekartik</a></li>
+        <!-- The account that hosts this site and your repositories. The old site linked
+             github.com/ricefarmer1113, which has no public repositories. -->
+        <li><span class="contact-key">GitHub</span><a href="https://github.com/ricefarmer1113-cmd">ricefarmer1113-cmd</a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <em>&ldquo;Simplicity is the ultimate sophistication.&rdquo;</em>
-    <span class="site-footer-quote-author">- Leonardo da Vinci</span>
-    <div>est. 2026</div>
+    <div class="wrap footer-inner">
+      <p>© 2026 Kartik Thotakura <span class="footer-tag">rice</span></p>
+      <p>Plain HTML, CSS and JavaScript. No trackers, no cookies.</p>
+      <p><a href="#top">Back to top <span aria-hidden="true">↑</span></a></p>
+    </div>
   </footer>
-
-  <script>
-    const rootElement = document.documentElement;
-    const themeToggle = document.querySelector(".theme-toggle");
-    const musicToggle = document.querySelector(".music-toggle");
-    const volumeSlider = document.querySelector(".volume-slider");
-    const bgm = document.getElementById("bgm");
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
-    const typewriterText = document.querySelector(".typewriter-text");
-    const aboutCopy = document.querySelector(".about-copy");
-    const aboutResetTarget = document.querySelector(".about-reset-target");
-    const aboutTitle = document.querySelector(".about-title");
-    const hobbyButtons = Array.from(document.querySelectorAll(".hobby-pill"));
-
-    const hobbyCopy = {
-      soccer: "Soccer has been part of my life since I was 6, and over time it has shaped me far beyond just competition. Playing in a team environment helped me develop communication skills, learn how to coordinate with others under pressure, and understand how small decisions affect the bigger game.",
-      python: "Python and coding are where I like turning ideas into small experiments and learning by building.",
-      math: "Math and physics give me the logic side of things, helping me connect theory to how the real world works.",
-      chess: "Chess reflects how I like to think ahead, stay patient, and solve problems with strategy.",
-      piano: "Piano fits my interest in discipline, pattern recognition, and building consistency over time.",
-      cooking: "Cooking and baking give me a creative process to follow while staying precise enough to get good results.",
-      travel: "Travelling gives me a different kind of curiosity — new places, cultures, and ways of doing things that I can't get from a screen.",
-      reading: "Reading is where a lot of my other interests start, whether it's something that sparks an idea for a project or just a good story."
-    };
-
-    const hobbyTitle = {
-      default: "Kartik",
-      soccer: "A Soccer Player",
-      python: "A Developer",
-      math: "A Mathematician",
-      chess: "A Strategist",
-      piano: "A Pianist",
-      cooking: "A Chef",
-      travel: "An Explorer",
-      reading: "A Reader"
-    };
-
-    function safeGetTheme() {
-      try {
-        return localStorage.getItem("theme");
-      } catch {
-        return null;
-      }
-    }
-
-    function safeSetTheme(theme) {
-      try {
-        localStorage.setItem("theme", theme);
-      } catch {
-        // Storage can be blocked in some browser settings.
-      }
-    }
-
-    function preferredTheme() {
-      const savedTheme = safeGetTheme();
-
-      if (savedTheme === "dark" || savedTheme === "light") {
-        return savedTheme;
-      }
-
-      return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-    }
-
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        rootElement.setAttribute("data-theme", "dark");
-      } else {
-        rootElement.removeAttribute("data-theme");
-      }
-
-      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-      safeSetTheme(theme);
-    }
-
-    function currentTheme() {
-      return rootElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    }
-
-    themeToggle.addEventListener("click", () => {
-      applyTheme(currentTheme() === "dark" ? "light" : "dark");
-    });
-
-    applyTheme(preferredTheme());
-
-    if (musicToggle && bgm) {
-      bgm.volume = volumeSlider ? Number(volumeSlider.value) / 100 : 0.5;
-
-      if (volumeSlider) {
-        volumeSlider.addEventListener("input", () => {
-          bgm.volume = Number(volumeSlider.value) / 100;
-        });
-      }
-
-      musicToggle.addEventListener("click", () => {
-        if (bgm.paused) {
-          bgm.play().catch(() => {
-            // Playback can fail if the audio source isn't available yet.
-          });
-        } else {
-          bgm.pause();
-        }
-      });
-
-      bgm.addEventListener("play", () => {
-        musicToggle.classList.add("is-playing");
-        musicToggle.setAttribute("aria-pressed", "true");
-        musicToggle.setAttribute("aria-label", "Pause background music");
-      });
-
-      bgm.addEventListener("pause", () => {
-        musicToggle.classList.remove("is-playing");
-        musicToggle.setAttribute("aria-pressed", "false");
-        musicToggle.setAttribute("aria-label", "Play background music");
-      });
-    }
-
-    if (menuToggle && navLinks) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("is-open");
-
-        menuToggle.classList.toggle("is-open", isOpen);
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
-      });
-
-      navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", () => {
-          navLinks.classList.remove("is-open");
-          menuToggle.classList.remove("is-open");
-          menuToggle.setAttribute("aria-expanded", "false");
-          menuToggle.setAttribute("aria-label", "Open menu");
-        });
-      });
-    }
-
-    function startTypewriter() {
-      const fullText = typewriterText.dataset.text || "ideas don't count until they run.";
-      const cursor = document.querySelector(".typewriter-cursor");
-      let index = 0;
-
-      typewriterText.textContent = "";
-
-      function typeNext() {
-        if (index < fullText.length) {
-          typewriterText.textContent += fullText[index];
-          index++;
-          setTimeout(typeNext, 45);
-        } else if (cursor) {
-          cursor.style.visibility = "hidden";
-        }
-      }
-
-      setTimeout(typeNext, 500);
-    }
-
-    let typingTimer = null;
-    let swapTimer = null;
-    const defaultAboutText = aboutCopy.textContent.replace(/\s+/g, " ").trim();
-
-    function setActiveHobby(activeButton) {
-      hobbyButtons.forEach(button => {
-        button.classList.toggle("is-active", button === activeButton);
-      });
-    }
-
-    function typeText(element, text) {
-      element.textContent = "";
-
-      const cursor = document.createElement("span");
-      cursor.className = "type-cursor";
-      element.appendChild(cursor);
-
-      let index = 0;
-
-      function typeNext() {
-        if (index < text.length) {
-          cursor.insertAdjacentText("beforebegin", text[index]);
-          index++;
-          typingTimer = setTimeout(typeNext, 18);
-        } else {
-          cursor.remove();
-        }
-      }
-
-      typeNext();
-    }
-
-    function swapAboutText(text, key = "default") {
-      clearTimeout(typingTimer);
-      clearTimeout(swapTimer);
-
-      aboutTitle.textContent = hobbyTitle[key] || hobbyTitle.default;
-      aboutCopy.classList.add("is-fading");
-
-      swapTimer = setTimeout(() => {
-        aboutCopy.classList.remove("is-fading");
-        typeText(aboutCopy, text);
-      }, 150);
-    }
-
-    function resetAbout() {
-      setActiveHobby(null);
-      swapAboutText(defaultAboutText);
-    }
-
-    hobbyButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        const key = button.dataset.hobby;
-
-        if (!hobbyCopy[key]) {
-          return;
-        }
-
-        setActiveHobby(button);
-        swapAboutText(hobbyCopy[key], key);
-      });
-    });
-
-    aboutResetTarget.addEventListener("click", resetAbout);
-
-    aboutResetTarget.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        resetAbout();
-      }
-    });
-
-    function startScrollReveal() {
-      const cards = document.querySelectorAll(".section-card");
-
-      if (!("IntersectionObserver" in window)) {
-        cards.forEach(card => {
-          card.classList.add("in-view");
-        });
-
-        return;
-      }
-
-      const observer = new IntersectionObserver(
-        entries => {
-          entries.forEach((entry, index) => {
-            if (!entry.isIntersecting) {
-              return;
-            }
-
-            setTimeout(() => {
-              entry.target.classList.add("in-view");
-            }, index * 120);
-
-            observer.unobserve(entry.target);
-          });
-        },
-        {
-          threshold: 0.12,
-          rootMargin: "0px 0px -8% 0px"
-        }
-      );
-
-      cards.forEach(card => {
-        observer.observe(card);
-      });
-    }
-
-    function startScrollProgress() {
-      const fill = document.getElementById("scrollFill");
-
-      if (!fill) {
-        return;
-      }
-
-      function updateFill() {
-        const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-        fill.style.width = Math.min(100, Math.max(0, percent)) + "%";
-      }
-
-      window.addEventListener("scroll", updateFill, { passive: true });
-      window.addEventListener("resize", updateFill);
-      updateFill();
-    }
-
-    startScrollProgress();
-    startScrollReveal();
-    startTypewriter();
-  </script>
 </body>
 </html>
